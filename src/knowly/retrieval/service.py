@@ -1,6 +1,7 @@
 from src.knowly.retrieval.config import RetrievalConfig
 from src.knowly.retrieval.schemas import RetrievedChunk
 from src.knowly.vectorstore.search import semantic_search
+from src.knowly.retrieval.reranker import rerank_chunks
 
 
 def retrieve_context(
@@ -14,13 +15,14 @@ def retrieve_context(
 
     config = config or RetrievalConfig()
 
+    # Stage 1: Retrieve candidates using embeddings
     matches = semantic_search(
         query=query,
         top_k=config.top_k,
         where=where,
     )
 
-    # Filter results using the configured distance threshold
+    # Apply distance filtering
     relevant_matches = [
         match
         for match in matches
@@ -30,7 +32,10 @@ def retrieve_context(
         )
     ]
 
-    return [
+    if not relevant_matches:
+        return []
+
+    chunks = [
         RetrievedChunk(
             content=match["content"],
             metadata=match["metadata"],
@@ -38,3 +43,12 @@ def retrieve_context(
         )
         for match in relevant_matches
     ]
+
+    # Stage 2: Rerank candidates using Cross-Encoder
+    reranked_chunks = rerank_chunks(
+        query=query,
+        chunks=chunks,
+        top_k=config.rerank_top_k,
+    )
+
+    return reranked_chunks

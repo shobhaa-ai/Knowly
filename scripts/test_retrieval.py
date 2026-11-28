@@ -7,8 +7,9 @@ def main():
     query = input("Enter your question: ")
 
     config = RetrievalConfig(
-        top_k=5,
-        max_distance=0.35,
+        top_k=10,
+        max_distance=0.60,
+        rerank_top_k=5
     )
 
     results = retrieve_context(
@@ -26,6 +27,7 @@ def main():
 
         print(f"--- Chunk {index} ---")
         print(f"Distance: {chunk.distance:.4f}")
+        print(f"Rerank Score: {chunk.rerank_score:.4f}")
         print(f"Metadata: {chunk.metadata}")
         print(f"Content:\n{chunk.content}\n")
 

@@ -8,3 +8,4 @@ class RetrievedChunk:
     content: str
     metadata: dict[str, Any]
     distance: float
+    rerank_score: float | None = None
