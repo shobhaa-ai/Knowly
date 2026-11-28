@@ -1,0 +1,61 @@
+from src.knowly.llm.groq_provider import get_chat_model
+from src.knowly.retrieval.config import RetrievalConfig
+from src.knowly.retrieval.service import retrieve_context
+from src.knowly.retrieval.context_builder import build_context
+from src.knowly.generation.prompts import rag_prompt
+from src.knowly.generation.schemas import GenerationResponse
+
+
+def generate_answer(
+    question: str,
+    config: RetrievalConfig | None = None,
+) -> GenerationResponse:
+
+    # Step 1: Retrieve relevant chunks
+    chunks = retrieve_context(
+        query=question,
+        config=config,
+    )
+
+    # Step 2: Handle empty context
+    if not chunks:
+        return GenerationResponse(
+            answer=(
+                "I couldn't find sufficient information "
+                "to answer this question in the available documents."
+            ),
+            sources=[],
+            has_context=False,
+        )
+
+    # Step 3: Build context
+    context = build_context(chunks)
+
+    # Step 4: Prepare prompt
+    prompt = rag_prompt.invoke({
+        "context": context,
+        "question": question,
+    })
+
+    # Step 5: Generate answer
+    model = get_chat_model()
+    response = model.invoke(prompt)
+
+    # Step 6: Prepare sources
+    sources = [
+        {
+            "document_id": chunk.metadata.get("document_id"),
+            "chunk_index": chunk.metadata.get("chunk_index"),
+            "section_heading": chunk.metadata.get("section_heading"),
+            "page_number": chunk.metadata.get("page_number"),
+            "distance": chunk.distance,
+            "rerank_score": chunk.rerank_score,
+        }
+        for chunk in chunks
+    ]
+
+    return GenerationResponse(
+        answer=response.content,
+        sources=sources,
+        has_context=True,
+    )

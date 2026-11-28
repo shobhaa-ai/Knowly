@@ -5,7 +5,7 @@ from dataclasses import dataclass
 class RetrievalConfig:
 
     top_k: int = 10
-    max_distance: float | None = 0.35
+    max_distance: float | None = 0.45
     rerank_top_k: int = 5
 
     def __post_init__(self):
