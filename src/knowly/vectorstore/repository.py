@@ -48,3 +48,28 @@ def upsert_chunks(
     )
 
     return len(ids)
+
+def delete_stale_document_vectors(
+    document_id: str,
+    current_chunk_ids: list[str],
+):
+    collection = get_chunks_collection()
+
+    # Fetch IDs of all vectors currently stored for this document
+    existing = collection.get(
+        where={"document_id": document_id},
+        include=[],
+    )
+
+    current_ids = set(current_chunk_ids)
+
+    stale_ids = [
+        vector_id
+        for vector_id in existing["ids"]
+        if vector_id not in current_ids
+    ]
+
+    if stale_ids:
+        collection.delete(ids=stale_ids)
+
+    return len(stale_ids)

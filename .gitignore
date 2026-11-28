@@ -13,3 +13,5 @@ data/raw/
 
 # Processed document output
 data/processed/
+
+data/chroma/

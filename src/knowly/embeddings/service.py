@@ -3,8 +3,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.knowly.db.models import Document, DocumentChunk
 from src.knowly.embeddings.sentence_transformer import get_embedding_provider
-from src.knowly.vectorstore.repository import upsert_chunks
-
+from src.knowly.vectorstore.repository import (
+    upsert_chunks,
+    delete_stale_document_vectors,
+)
 
 
 async def embed_document(
@@ -61,6 +63,12 @@ async def embed_document(
             )
 
             total_embedded += embedded_count
+
+        # Remove vectors belonging to chunks that no longer exist
+        delete_stale_document_vectors(
+            document_id=document_id,
+            current_chunk_ids=[chunk.id for chunk in chunks],
+        )
 
         document.status = "embedded"
 
