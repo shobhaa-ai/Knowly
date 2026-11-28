@@ -7,7 +7,10 @@ class Settings(BaseSettings):
     APP_ENV: str = "development"
     DEBUG: bool = True
 
+     # Groq LLM configuration
     GROQ_API_KEY: str | None = None
+    GROQ_MODEL_NAME: str = "openai/gpt-oss-120b"
+    GROQ_TEMPERATURE: float = 0.0
 
     DATABASE_URL: str = (
         "sqlite+aiosqlite:///./storage/knowly.db"
