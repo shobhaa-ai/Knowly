@@ -1,0 +1,27 @@
+[
+  {
+    "question": "How many days of annual leave do employees receive?",
+    "expected_terms": ["20", "annual paid leave"],
+    "should_answer": true
+  },
+  {
+    "question": "What is the company's leave approval process?",
+    "expected_terms": ["manager", "approval", "planned leave"],
+    "should_answer": true
+  },
+  {
+    "question": "How many sick leave days are employees entitled to?",
+    "expected_terms": ["10", "sick leave"],
+    "should_answer": true
+  },
+  {
+    "question": "How often must employees update their passwords?",
+    "expected_terms": ["90 days", "passwords"],
+    "should_answer": true
+  },
+  {
+    "question": "What is the company's maternity leave policy?",
+    "expected_terms": [],
+    "should_answer": false
+  }
+]

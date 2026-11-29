@@ -44,14 +44,16 @@ def generate_answer(
     # Step 6: Prepare sources
     sources = [
         {
+            "source": f"Source {index}",
             "document_id": chunk.metadata.get("document_id"),
             "chunk_index": chunk.metadata.get("chunk_index"),
             "section_heading": chunk.metadata.get("section_heading"),
             "page_number": chunk.metadata.get("page_number"),
+            "content": chunk.content,
             "distance": chunk.distance,
             "rerank_score": chunk.rerank_score,
         }
-        for chunk in chunks
+        for index, chunk in enumerate(chunks, start=1)
     ]
 
     return GenerationResponse(

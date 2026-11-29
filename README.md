@@ -14,6 +14,11 @@ scripts - this has testing scripts for testing different functionalities
     2. verify_db.py - call init_db() and connect with the engine to check if the tables are created.
     3. chunk_document.py - test the chunk_document service
     4. test_chunking.py - test the chunker.chunk function
+    5. debug_retrieval.py - debug the retrieval of context as the threshold was too low to get the results
+    6. test_context_building.py - tests the context building service
+    7. test_generation.py - test overall generating response from llm by providing it the context and query
+    8. test_groq.py - test if the model is loading and generating responses
+    9. test_retrieval.py - test if the retrieval service is working correctly
 src\knowly
     1. api
         1. routes 
@@ -33,6 +38,9 @@ src\knowly
         2. sentence_transformer.py - embed documents using sentence transformer model
     5. evaluation
     6. generation
+        1. prompts.py - prepared user and system prompts
+        2. schemas.py - defined a schema for the response after generation
+        3. service.py - that basically performs the generation - retrieve the context, handle empty context, build context , call the llm model to generate response, prepare the source and return the response in the GenerationResponse schema.
     7. ingestion
         1. loaders - contains all the different types of document loaders
             1. html_loader.py - reads the file content - use Beautiful soap to parse the html content - remove the scripts and styles and noscripts - create a list of document structure of this content seperating it into sections on the basis of tags and also adding the section heading.
@@ -54,7 +62,17 @@ src\knowly
         3. config.py - it has all the chunking configurations which are used for different chunking strategies including chunk size, chunk overlap, etc.
         4. factory.py - it returns the correct chunker class as per the strategy used
         5. service.py - it implements the chunk_document function irrespective of the chunking strategy used.
-        
+    11. retrieval 
+        1. config.py - it contains the retrieval configurations including - threshold, top_k, reranking_topk
+        2. context_builder.py - build the context string to be passed to the generation model in prompts
+        3. reranker.py - rerank the chunks and return the reranked chunks with reranker score
+        4. schemas.py - contains the retrieved chunk schema
+        5. service.py - perform retrieve_context service - retrieve candidates by embedding (semantic search) - apply distance filtering - rerank the chunks using cross-encoder
+    12. vectorstore - managing the vector storage
+        1. client.py - get the chromadb client and the collection
+        2. repository.py - it interacts with the vector db - implements upsert_chunks and delete_stale_document_vectors
+        3. search.py - performs semantic search using the embedding models
+
 storage - 
     1. knowly.db - sqllite db
 tests 
