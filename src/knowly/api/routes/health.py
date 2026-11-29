@@ -1,10 +1,15 @@
 
+import logging
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.knowly.db.session import get_db
 
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(
     prefix="/health",
@@ -25,11 +30,13 @@ async def health_check(
             "service": "Knowly API",
         }
 
-    except Exception:
+    except SQLAlchemyError as exc:
+        logger.exception("Database health check failed.")
+
         raise HTTPException(
             status_code=503,
             detail={
                 "status": "unhealthy",
                 "database": "disconnected",
             },
-        )
+        ) from exc

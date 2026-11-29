@@ -73,3 +73,19 @@ def delete_stale_document_vectors(
         collection.delete(ids=stale_ids)
 
     return len(stale_ids)
+
+def delete_document_vectors(document_id: str) -> int:
+    collection = get_chunks_collection()
+
+    # Find existing vectors for this document.
+    existing = collection.get(
+        where={"document_id": document_id},
+        include=[],
+    )
+
+    vector_ids = existing["ids"]
+
+    if vector_ids:
+        collection.delete(ids=vector_ids)
+
+    return len(vector_ids)

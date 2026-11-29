@@ -8,6 +8,8 @@ from src.knowly.api.routes.health import router as health_router
 from src.knowly.core.config import settings
 from src.knowly.db.session import engine
 from src.knowly.db.init_db import init_db
+from src.knowly.api.routes.query import router as query_router
+from src.knowly.api.routes.documents import router as documents_router
 
 
 
@@ -44,6 +46,16 @@ app = FastAPI(
 
 app.include_router(
     health_router,
+    prefix="/api/v1",
+)
+
+app.include_router(
+    query_router,
+    prefix="/api/v1",
+)
+
+app.include_router(
+    documents_router,
     prefix="/api/v1",
 )
 

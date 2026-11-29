@@ -40,6 +40,7 @@ def calculate_file_hash(file_path: Path) -> str:
 async def ingest_file(
     file_path: Path,
     db: AsyncSession,
+    original_filename: str | None = None,
 ):
 
     if not file_path.is_file():
@@ -70,7 +71,7 @@ async def ingest_file(
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
-    original_filename = file_path.name
+    original_filename = original_filename or file_path.name
 
     # 4. Preserve the original file
     raw_filename = (

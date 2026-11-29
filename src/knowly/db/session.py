@@ -39,4 +39,8 @@ def enable_sqlite_foreign_keys(
 # Dependency for providing database sessions
 async def get_db():
     async with AsyncSessionLocal() as session:
-        yield session
+        try:
+            yield session
+        except Exception:
+            await session.rollback()
+            raise
