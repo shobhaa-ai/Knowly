@@ -10,6 +10,7 @@ from src.knowly.db.session import engine
 from src.knowly.db.init_db import init_db
 from src.knowly.api.routes.query import router as query_router
 from src.knowly.api.routes.documents import router as documents_router
+from src.knowly.api.routes.dashboard import router as dashboard_router
 from fastapi.middleware.cors import CORSMiddleware
 
 
@@ -65,6 +66,11 @@ app.include_router(
 
 app.include_router(
     documents_router,
+    prefix="/api/v1",
+)
+
+app.include_router(
+    dashboard_router,
     prefix="/api/v1",
 )
 
