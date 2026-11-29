@@ -10,7 +10,7 @@ from src.knowly.db.session import engine
 from src.knowly.db.init_db import init_db
 from src.knowly.api.routes.query import router as query_router
 from src.knowly.api.routes.documents import router as documents_router
-
+from fastapi.middleware.cors import CORSMiddleware
 
 
 @asynccontextmanager
@@ -43,6 +43,15 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:3000",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.include_router(
     health_router,
