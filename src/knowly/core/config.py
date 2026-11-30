@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     RAW_DOCUMENTS_DIRECTORY: Path = Path("data/raw")
     PROCESSED_DOCUMENTS_DIRECTORY: Path = Path("data/processed")
     TEMP_UPLOAD_DIRECTORY: Path = Path("storage/temp")
+    CORS_ORIGINS: str = "http://localhost:3000"
 
     model_config = SettingsConfigDict(
         env_file=".env",
