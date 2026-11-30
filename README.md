@@ -252,3 +252,14 @@ The application uses environment variables for configuration.
 ## License
 
 This project is currently intended as a portfolio and learning project.
+
+## Screenshots
+
+### Dashboard
+![Knowly Dashboard](screenshots/dashboard.png)
+
+### Document Management
+![Knowly Documents](screenshots/documents.png)
+
+### AI Chat
+![Knowly AI Chat](screenshots/chat.png)
