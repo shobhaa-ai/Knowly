@@ -1,16 +1,31 @@
 # Knowly — Document-Based RAG Assistant
 
-Knowly is a full-stack Retrieval-Augmented Generation (RAG) application that allows users to upload documents, retrieve relevant information, and ask questions about their content using a conversational AI interface.
+Knowly is a full-stack Retrieval-Augmented Generation (RAG) application. Upload documents, then ask questions in a conversational interface and get answers grounded in your files, with source references. If the documents don't contain relevant context, Knowly says so instead of guessing.
 
 The application combines semantic search with document processing and LLM-based response generation to provide answers grounded in uploaded documents.
+
+**Stack:** Python · FastAPI · LangChain · ChromaDB · Sentence Transformers · Groq (`openai/gpt-oss-120b`) · Next.js · TypeScript
+
+## Screenshots
+
+### Dashboard
+![Knowly Dashboard](screenshots/dashboard.png)
+
+### Document Management
+![Knowly Documents](screenshots/documents.png)
+
+### AI Chat
+![Knowly AI Chat](screenshots/chat.png)
 
 ## Features
 
 - **Document Upload:** Upload PDF, Markdown, TXT, and HTML files.
 - **Document Processing:** Extract and normalize text from uploaded documents.
 - **Text Chunking:** Split documents into smaller chunks for retrieval.
+- **Chunking strategies:** fixed-size, recursive and semantic chunking are implemented. Recursive chunking (1000 characters, 200 overlap) is the default.
 - **Semantic Search:** Generate embeddings and retrieve relevant document chunks using vector similarity.
 - **Reranking:** Rerank retrieved candidates to improve context selection.
+- **Grounded generation:** answers come from retrieved context only, with source references. When no relevant context is found, the app declines to answer rather than producing an unsupported response.
 - **Context-Aware Generation:** Generate responses using retrieved document context.
 - **Source References:** Associate generated answers with their source documents.
 - **Document Management:** View uploaded documents and delete documents with their associated data.
@@ -29,6 +44,27 @@ The application combines semantic search with document processing and LLM-based 
 | Embedding Model | `sentence-transformers/all-MiniLM-L6-v2` |
 | LLM | Groq API |
 | Package Management | uv |
+
+## Design Decisions
+
+**Why `all-MiniLM-L6-v2` for embeddings?**
+It balances retrieval quality and efficiency. It produces compact 384-dimensional vectors and runs locally, so there are no embedding API costs and no network latency on ingestion.
+
+**Why rerank after retrieval?**
+Vector search is fast but ranks only by embedding similarity, which can miss what actually answers the question. A cross-encoder scores each query and chunk pair together, which is more precise. It runs only on the top candidates, not the whole collection, so the extra compute stays small.
+
+**Why recursive chunking at 1000 characters with 200 overlap?**
+Recursive splitting breaks text at natural boundaries (paragraphs, then sentences) before falling back to raw length, which keeps chunks coherent. The 200-character overlap stops an answer from being cut in half at a chunk boundary.
+
+**Why ChromaDB?**
+It is a purpose-built vector store with persistent local storage and similarity search, and it integrates directly with the Python pipeline. I didn't need to build indexing and retrieval infrastructure myself.
+
+**Why SQLite for metadata?**
+Document metadata, processing status and chunk records are relational data. SQLite with SQLAlchemy gives transactions and relational queries with no separate database server, and it keeps application data separate from vector storage.
+
+**Why SHA-256 for duplicate detection?**
+The hash fingerprints file content regardless of filename. Comparing it against existing records before processing avoids extracting, chunking and embedding the same file twice.
+
 
 ## Architecture
 
@@ -240,6 +276,13 @@ The application uses environment variables for configuration.
 | `TEMP_UPLOAD_DIRECTORY` | Temporary upload storage |
 | `CORS_ORIGINS` | Allowed frontend origins |
 
+## Limitations
+
+- Single-user: there is no authentication or per-user document collections yet.
+- Local storage: SQLite and ChromaDB persist on disk and are not set up for multi-instance deployment.
+- No automated retrieval or answer-quality evaluation yet (see below).
+
+
 ## Future Improvements
 
 - Retrieval and generation evaluation
@@ -253,13 +296,5 @@ The application uses environment variables for configuration.
 
 This project is currently intended as a portfolio and learning project.
 
-## Screenshots
 
-### Dashboard
-![Knowly Dashboard](screenshots/dashboard.png)
 
-### Document Management
-![Knowly Documents](screenshots/documents.png)
-
-### AI Chat
-![Knowly AI Chat](screenshots/chat.png)
