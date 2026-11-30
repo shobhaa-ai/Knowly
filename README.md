@@ -51,7 +51,7 @@ The application combines semantic search with document processing and LLM-based 
 It balances retrieval quality and efficiency. It produces compact 384-dimensional vectors and runs locally, so there are no embedding API costs and no network latency on ingestion.
 
 **Why rerank after retrieval?**
-Vector search is fast but ranks only by embedding similarity, which can miss what actually answers the question. A cross-encoder scores each query and chunk pair together, which is more precise. It runs only on the top candidates, not the whole collection, so the extra compute stays small.
+Vector search is fast but ranks only by embedding similarity, which can miss what actually answers the question. A cross-encoder (cross-encoder/ms-marco-MiniLM-L-6-v2) scores each query and chunk pair together, which is more precise. It runs only on the top candidates, not the whole collection, so the extra compute stays small.
 
 **Why recursive chunking at 1000 characters with 200 overlap?**
 Recursive splitting breaks text at natural boundaries (paragraphs, then sentences) before falling back to raw length, which keeps chunks coherent. The 200-character overlap stops an answer from being cut in half at a chunk boundary.
