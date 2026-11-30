@@ -31,7 +31,9 @@ from src.knowly.api.schemas.document import (
     DocumentDeleteResponse,
 )
 from src.knowly.documents.service import remove_document
-
+from src.knowly.embeddings.service import embed_document
+from src.knowly.chunking.service import chunk_document
+from src.knowly.db.models import Document
 
 router = APIRouter(
     prefix="/documents",
@@ -111,7 +113,33 @@ async def upload_document(
             original_filename=filename,
         )
 
+        document_id = result["document_id"]
         is_duplicate = result["status"] == "duplicate"
+
+        # Process new documents and recover previously incomplete uploads.
+        if not is_duplicate or result["status"] == "duplicate":
+            document = await db.get(Document, document_id)
+
+            if document and document.status != "embedded":
+
+                # Step 1: Generate and persist chunks.
+                await chunk_document(
+                    document_id=document_id,
+                    db=db,
+                    strategy="recursive",
+                )
+
+                # Step 2: Generate and store embeddings.
+                await embed_document(
+                    document_id=document_id,
+                    db=db,
+                )
+
+        final_status = "embedded" if (
+            not is_duplicate or (
+                document and document.status == "embedded"
+            )
+        ) else result["status"]
 
         return DocumentUploadResponse(
             status=result["status"],
@@ -122,7 +150,7 @@ async def upload_document(
             message=(
                 "Document already exists."
                 if is_duplicate
-                else "Document uploaded and processed successfully."
+                else "Document uploaded, processed, and embedded successfully."
             ),
         )
 

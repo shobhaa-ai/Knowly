@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import API_BASE_URL from "@/lib/api";
 
@@ -47,33 +47,53 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const fetchDashboardStats = useCallback(async () => {
+    try {
+      setError("");
+
+      const response = await fetch(
+        `${API_BASE_URL}/dashboard/stats`
+      );
+
+      if (!response.ok) {
+        throw new Error("Unable to load dashboard statistics.");
+      }
+
+      const data: DashboardStats = await response.json();
+
+      setDashboardData(data);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
-    async function fetchDashboardStats() {
-      try {
-        const response = await fetch(
-          `${API_BASE_URL}/dashboard/stats`
-        );
+    fetchDashboardStats();
 
-        if (!response.ok) {
-          throw new Error("Unable to load dashboard statistics.");
-        }
-
-        const data: DashboardStats = await response.json();
-        setDashboardData(data);
-        setError("");
-      } catch (err) {
-        setError(
-          err instanceof Error
-            ? err.message
-            : "Something went wrong."
-        );
-      } finally {
-        setLoading(false);
+    function handleVisibilityChange() {
+      if (document.visibilityState === "visible") {
+        fetchDashboardStats();
       }
     }
 
-    fetchDashboardStats();
-  }, []);
+    document.addEventListener(
+      "visibilitychange",
+      handleVisibilityChange
+    );
+
+    return () => {
+      document.removeEventListener(
+        "visibilitychange",
+        handleVisibilityChange
+      );
+    };
+  }, [fetchDashboardStats]);
 
   const stats = [
     {

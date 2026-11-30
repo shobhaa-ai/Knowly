@@ -7,5 +7,5 @@ class RetrievedChunk:
 
     content: str
     metadata: dict[str, Any]
-    distance: float
+    distance: float | None = None
     rerank_score: float | None = None

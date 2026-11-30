@@ -17,6 +17,7 @@ class PDFLoader(BaseDocumentLoader):
         with open(file_path, "rb") as f:
             header = f.read(5)
 
+        # if the file has .pdf extension but is a text file only - it will be loaded as a text loader
         if header != b"%PDF-":
             text = file_path.read_text(encoding="utf-8", errors="replace")
             return [Document(page_content=text, metadata={"source": file_path.name, "file_type": "txt", "page_number": 1, "section_heading": None})] if text.strip() else []
