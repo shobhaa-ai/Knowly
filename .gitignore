@@ -1,16 +1,24 @@
+# Python
 .venv/
-.env
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
 .vscode/
-*.db
-data/processed/
 
-# Uploaded company documents
-data/raw/
+# Environment and secrets
+.env
+.env.*
+!.env.example
 
-# Processed document output
-data/processed/
+# Persistent/generated application data
+storage/
+data/
 
-data/chroma/
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env.local
+
+# Other
+.DS_Store

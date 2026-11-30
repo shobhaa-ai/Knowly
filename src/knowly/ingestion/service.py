@@ -18,8 +18,10 @@ from src.knowly.ingestion.factory import LoaderFactory
 from src.knowly.ingestion.normalizer import normalize_documents
 
 
-RAW_DIR = Path("data/raw")
-PROCESSED_DIR = Path("data/processed")
+from src.knowly.core.config import settings
+
+RAW_DIR = settings.RAW_DOCUMENTS_DIRECTORY
+PROCESSED_DIR = settings.PROCESSED_DOCUMENTS_DIRECTORY
 
 
 def calculate_file_hash(file_path: Path) -> str:

@@ -1,8 +1,9 @@
 import chromadb
 from pathlib import Path
+from src.knowly.core.config import settings
 
 
-CHROMA_DIR = Path("data/chroma")
+CHROMA_DIR = Path(settings.CHROMA_PERSIST_DIRECTORY)
 COLLECTION_NAME = "knowly_chunks"
 
 

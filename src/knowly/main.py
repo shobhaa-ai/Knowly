@@ -1,3 +1,4 @@
+import os
 
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -23,6 +24,14 @@ async def lifespan(app: FastAPI):
         exist_ok=True,
     )
 
+    for directory in (
+        settings.CHROMA_PERSIST_DIRECTORY,
+        settings.RAW_DOCUMENTS_DIRECTORY,
+        settings.PROCESSED_DOCUMENTS_DIRECTORY,
+        settings.TEMP_UPLOAD_DIRECTORY,
+    ):
+        directory.mkdir(parents=True, exist_ok=True)
+        
     # Verify database connectivity during startup
     await init_db()
 
@@ -37,6 +46,16 @@ async def lifespan(app: FastAPI):
     print("Knowly application shut down.")
 
 
+allowed_origins = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:3000",
+    ).split(",")
+    if origin.strip()
+]
+
+
 app = FastAPI(
     title=settings.APP_NAME,
     description="A production-oriented RAG system with hybrid retrieval.",
@@ -46,13 +65,12 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-    ],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 app.include_router(
     health_router,
