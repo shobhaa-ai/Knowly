@@ -1,10 +1,9 @@
 from langchain_core.documents import Document
 
-from src.knowly.chunking.base import BaseChunker
+from knowly.chunking.base import BaseChunker
 
 
 class FixedSizeChunker(BaseChunker):
-
     def chunk(
         self,
         documents: list[Document],

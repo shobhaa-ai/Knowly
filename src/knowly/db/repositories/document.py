@@ -1,8 +1,7 @@
-
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.knowly.db.models import Document
+from knowly.db.models import Document
 
 
 async def create_document(
@@ -32,11 +31,7 @@ async def get_document(
     document_id: str,
 ):
 
-    result = await db.execute(
-        select(Document).where(
-            Document.id == document_id
-        )
-    )
+    result = await db.execute(select(Document).where(Document.id == document_id))
 
     return result.scalar_one_or_none()
 
@@ -46,11 +41,7 @@ async def get_document_by_hash(
     file_hash: str,
 ):
 
-    result = await db.execute(
-        select(Document).where(
-            Document.file_hash == file_hash
-        )
-    )
+    result = await db.execute(select(Document).where(Document.file_hash == file_hash))
 
     return result.scalar_one_or_none()
 
@@ -62,10 +53,7 @@ async def list_documents(
 ):
 
     result = await db.execute(
-        select(Document)
-        .order_by(Document.created_at.desc())
-        .offset(skip)
-        .limit(limit)
+        select(Document).order_by(Document.created_at.desc()).offset(skip).limit(limit)
     )
 
     return result.scalars().all()

@@ -1,12 +1,10 @@
-
 from fastapi import APIRouter
 
-from src.knowly.api.schemas.query import (
+from knowly.api.schemas.query import (
     QueryRequest,
     QueryResponse,
 )
-from src.knowly.generation.service import generate_answer
-
+from knowly.generation.service import generate_answer
 
 router = APIRouter(tags=["Query"])
 

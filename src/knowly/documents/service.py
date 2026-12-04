@@ -1,15 +1,12 @@
 import asyncio
 import logging
-
 from pathlib import Path
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.knowly.db.repositories.document import get_document
-from src.knowly.vectorstore.repository import delete_document_vectors
-from src.knowly.core.config import settings
-
-
+from knowly.core.config import settings
+from knowly.db.repositories.document import get_document
+from knowly.vectorstore.repository import delete_document_vectors
 
 logger = logging.getLogger(__name__)
 
@@ -29,10 +26,7 @@ async def remove_document(
 
     # Capture file paths before deleting the database record.
     raw_path = Path(document.storage_path)
-    processed_path = (
-        settings.PROCESSED_DOCUMENTS_DIRECTORY
-        / f"{document_id}.json"
-    )
+    processed_path = settings.PROCESSED_DOCUMENTS_DIRECTORY / f"{document_id}.json"
     try:
         # 2. Delete vectors. Chroma operations are synchronous,
         # so run them outside the async event loop.

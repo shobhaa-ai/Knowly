@@ -2,21 +2,18 @@ import asyncio
 
 from sqlalchemy import select
 
-from src.knowly.db.models import Document as DocumentModel
-from src.knowly.db.session import AsyncSessionLocal
-from src.knowly.chunking.config import ChunkingConfig
-from src.knowly.chunking.service import chunk_document
+from knowly.chunking.config import ChunkingConfig
+from knowly.chunking.service import chunk_document
+from knowly.db.models import Document as DocumentModel
+from knowly.db.session import AsyncSessionLocal
 
 
 async def main():
 
     async with AsyncSessionLocal() as db:
-
         result = await db.execute(
             select(DocumentModel).where(
-                DocumentModel.status.in_(
-                    ["processed", "chunked"]
-                )
+                DocumentModel.status.in_(["processed", "chunked"])
             )
         )
 
@@ -27,7 +24,6 @@ async def main():
             return
 
         for document in documents:
-
             print(f"\nProcessing: {document.filename}")
 
             try:

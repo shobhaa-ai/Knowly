@@ -1,11 +1,10 @@
-from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.documents import Document
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-from src.knowly.chunking.base import BaseChunker
+from knowly.chunking.base import BaseChunker
 
 
 class RecursiveChunker(BaseChunker):
-
     def chunk(
         self,
         documents: list[Document],

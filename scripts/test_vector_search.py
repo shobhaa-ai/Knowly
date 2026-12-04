@@ -1,4 +1,4 @@
-from src.knowly.vectorstore.search import semantic_search
+from knowly.vectorstore.search import semantic_search
 
 
 def main():
@@ -18,7 +18,6 @@ def main():
         return
 
     for index, result in enumerate(results, start=1):
-
         print(f"\nResult {index}")
         print(f"Distance: {result['distance']:.4f}")
         print(f"Metadata: {result['metadata']}")

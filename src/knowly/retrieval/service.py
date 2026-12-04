@@ -1,7 +1,7 @@
-from src.knowly.retrieval.config import RetrievalConfig
-from src.knowly.retrieval.schemas import RetrievedChunk
-from src.knowly.vectorstore.search import semantic_search
-from src.knowly.retrieval.reranker import rerank_chunks
+from knowly.retrieval.config import RetrievalConfig
+from knowly.retrieval.reranker import rerank_chunks
+from knowly.retrieval.schemas import RetrievedChunk
+from knowly.vectorstore.search import semantic_search
 
 
 def retrieve_context(
@@ -26,10 +26,7 @@ def retrieve_context(
     relevant_matches = [
         match
         for match in matches
-        if (
-            config.max_distance is None
-            or match["distance"] <= config.max_distance
-        )
+        if (config.max_distance is None or match["distance"] <= config.max_distance)
     ]
 
     if not relevant_matches:

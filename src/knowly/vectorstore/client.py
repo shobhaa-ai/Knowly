@@ -1,7 +1,8 @@
-import chromadb
 from pathlib import Path
-from src.knowly.core.config import settings
 
+import chromadb
+
+from knowly.core.config import settings
 
 CHROMA_DIR = Path(settings.CHROMA_PERSIST_DIRECTORY)
 COLLECTION_NAME = "knowly_chunks"
@@ -14,9 +15,7 @@ def get_chroma_client():
         exist_ok=True,
     )
 
-    return chromadb.PersistentClient(
-        path=str(CHROMA_DIR)
-    )
+    return chromadb.PersistentClient(path=str(CHROMA_DIR))
 
 
 def get_chunks_collection():
@@ -25,9 +24,7 @@ def get_chunks_collection():
 
     collection = client.get_or_create_collection(
         name=COLLECTION_NAME,
-        metadata={
-            "hnsw:space": "cosine"
-        },
+        metadata={"hnsw:space": "cosine"},
     )
 
     return collection

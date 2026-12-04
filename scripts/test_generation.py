@@ -1,5 +1,5 @@
-from src.knowly.generation.service import generate_answer
-from src.knowly.retrieval.config import RetrievalConfig
+from knowly.generation.service import generate_answer
+from knowly.retrieval.config import RetrievalConfig
 
 
 def main():

@@ -2,8 +2,7 @@ from functools import lru_cache
 
 from sentence_transformers import CrossEncoder
 
-from src.knowly.retrieval.schemas import RetrievedChunk
-
+from knowly.retrieval.schemas import RetrievedChunk
 
 MODEL_NAME = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
@@ -28,18 +27,13 @@ def rerank_chunks(
     reranker = get_reranker()
 
     # Create query-document pairs
-    pairs = [
-        (query, chunk.content)
-        for chunk in chunks
-    ]
+    pairs = [(query, chunk.content) for chunk in chunks]
 
     scores = reranker.predict(pairs)
 
     # Rank chunks by Cross-Encoder score
     ranked_chunks = sorted(
-        zip(chunks, scores),
-        key=lambda item: float(item[1]),
-        reverse=True
+        zip(chunks, scores, strict=True), key=lambda item: float(item[1]), reverse=True
     )
 
     return [

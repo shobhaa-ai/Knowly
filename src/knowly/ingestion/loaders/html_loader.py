@@ -1,22 +1,18 @@
-
 from pathlib import Path
 
 from bs4 import BeautifulSoup
 from langchain_core.documents import Document
 
-from src.knowly.ingestion.base import BaseDocumentLoader
+from knowly.ingestion.base import BaseDocumentLoader
 
 
 class HTMLLoader(BaseDocumentLoader):
-
     def load(
         self,
         file_path: Path,
     ) -> list[Document]:
 
-        html_content = file_path.read_text(
-            encoding="utf-8"
-        )
+        html_content = file_path.read_text(encoding="utf-8")
 
         soup = BeautifulSoup(
             html_content,
@@ -24,9 +20,7 @@ class HTMLLoader(BaseDocumentLoader):
         )
 
         # Remove non-content elements
-        for element in soup(
-            ["script", "style", "noscript"]
-        ):
+        for element in soup(["script", "style", "noscript"]):
             element.decompose()
 
         documents = []
@@ -52,12 +46,8 @@ class HTMLLoader(BaseDocumentLoader):
                 )
 
         for element in soup.find_all(
-            [
-                "h1", "h2", "h3", "h4",
-                "p", "li", "pre", "blockquote"
-            ]
+            ["h1", "h2", "h3", "h4", "p", "li", "pre", "blockquote"]
         ):
-
             text = element.get_text(
                 separator=" ",
                 strip=True,
@@ -67,7 +57,6 @@ class HTMLLoader(BaseDocumentLoader):
                 continue
 
             if element.name in ["h1", "h2", "h3", "h4"]:
-
                 save_section()
 
                 current_heading = text

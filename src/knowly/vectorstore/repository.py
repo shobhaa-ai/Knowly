@@ -1,4 +1,4 @@
-from src.knowly.vectorstore.client import get_chunks_collection
+from knowly.vectorstore.client import get_chunks_collection
 
 
 def upsert_chunks(
@@ -7,9 +7,7 @@ def upsert_chunks(
 ):
 
     if len(chunks) != len(embeddings):
-        raise ValueError(
-            "Number of chunks and embeddings must match."
-        )
+        raise ValueError("Number of chunks and embeddings must match.")
 
     if not chunks:
         return 0
@@ -21,7 +19,6 @@ def upsert_chunks(
     metadatas = []
 
     for chunk in chunks:
-
         metadata = {
             "document_id": chunk.document_id,
             "chunk_index": chunk.chunk_index,
@@ -49,6 +46,7 @@ def upsert_chunks(
 
     return len(ids)
 
+
 def delete_stale_document_vectors(
     document_id: str,
     current_chunk_ids: list[str],
@@ -64,15 +62,14 @@ def delete_stale_document_vectors(
     current_ids = set(current_chunk_ids)
 
     stale_ids = [
-        vector_id
-        for vector_id in existing["ids"]
-        if vector_id not in current_ids
+        vector_id for vector_id in existing["ids"] if vector_id not in current_ids
     ]
 
     if stale_ids:
         collection.delete(ids=stale_ids)
 
     return len(stale_ids)
+
 
 def delete_document_vectors(document_id: str) -> int:
     collection = get_chunks_collection()

@@ -1,21 +1,17 @@
-
 from pathlib import Path
 
 from langchain_core.documents import Document
 
-from src.knowly.ingestion.base import BaseDocumentLoader
+from knowly.ingestion.base import BaseDocumentLoader
 
 
 class TextLoader(BaseDocumentLoader):
-
     def load(
         self,
         file_path: Path,
     ) -> list[Document]:
 
-        content = file_path.read_text(
-            encoding="utf-8"
-        )
+        content = file_path.read_text(encoding="utf-8")
 
         if not content.strip():
             return []

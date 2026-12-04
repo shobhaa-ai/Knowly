@@ -1,7 +1,7 @@
 [project]
 name = "knowly"
 version = "0.1.0"
-description = "Add your description here"
+description = "A full-stack Retrieval-Augmented Generation (RAG) application for document-based question answering"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
@@ -37,8 +37,32 @@ dev = [
     "httpx>=0.28.1",
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.6",
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+src = ["src"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "F",    # Pyflakes
+    "I",    # Import sorting
+    "UP",   # Python modernization
+    "B",    # Bugbear: common bug patterns
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.File", "fastapi.Query"]

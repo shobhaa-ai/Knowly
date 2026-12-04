@@ -1,4 +1,4 @@
-from src.knowly.vectorstore.search import semantic_search
+from knowly.vectorstore.search import semantic_search
 
 query = "Give the details of the Fieldnote project"
 

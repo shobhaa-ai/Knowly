@@ -1,6 +1,6 @@
 from pydantic import BaseModel
 
-from src.knowly.api.schemas.document import DocumentResponse
+from knowly.api.schemas.document import DocumentResponse
 
 
 class DashboardStatsResponse(BaseModel):

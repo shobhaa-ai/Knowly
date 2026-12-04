@@ -18,6 +18,4 @@ class ChunkingConfig:
             raise ValueError("chunk_overlap must be smaller than chunk_size")
 
         if not -1 <= self.similarity_threshold <= 1:
-            raise ValueError(
-                "similarity_threshold must be between -1 and 1"
-            )
+            raise ValueError("similarity_threshold must be between -1 and 1")

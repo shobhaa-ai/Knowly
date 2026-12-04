@@ -1,9 +1,9 @@
-from src.knowly.llm.groq_provider import get_chat_model
-from src.knowly.retrieval.config import RetrievalConfig
-from src.knowly.retrieval.service import retrieve_context
-from src.knowly.retrieval.context_builder import build_context
-from src.knowly.generation.prompts import rag_prompt
-from src.knowly.generation.schemas import GenerationResponse
+from knowly.generation.prompts import rag_prompt
+from knowly.generation.schemas import GenerationResponse
+from knowly.llm.groq_provider import get_chat_model
+from knowly.retrieval.config import RetrievalConfig
+from knowly.retrieval.context_builder import build_context
+from knowly.retrieval.service import retrieve_context
 
 
 def generate_answer(
@@ -32,10 +32,12 @@ def generate_answer(
     context = build_context(chunks)
 
     # Step 4: Prepare prompt
-    prompt = rag_prompt.invoke({
-        "context": context,
-        "question": question,
-    })
+    prompt = rag_prompt.invoke(
+        {
+            "context": context,
+            "question": question,
+        }
+    )
 
     # Step 5: Generate answer
     model = get_chat_model()

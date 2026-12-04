@@ -2,21 +2,16 @@ import asyncio
 
 from sqlalchemy import select
 
-from src.knowly.db.session import AsyncSessionLocal
-from src.knowly.embeddings.service import embed_document
-from src.knowly.db.models import Document
+from knowly.db.models import Document
+from knowly.db.session import AsyncSessionLocal
+from knowly.embeddings.service import embed_document
 
 
 async def main():
 
     async with AsyncSessionLocal() as db:
-
         result = await db.execute(
-            select(Document).where(
-                Document.status.in_(
-                    ["chunked", "embedded"]
-                )
-            )
+            select(Document).where(Document.status.in_(["chunked", "embedded"]))
         )
 
         documents = result.scalars().all()
@@ -26,7 +21,6 @@ async def main():
             return
 
         for document in documents:
-
             print(f"\nEmbedding: {document.filename}")
 
             try:
@@ -39,9 +33,7 @@ async def main():
                 print(result)
 
             except Exception as error:
-                print(
-                    f"Failed to embed {document.filename}: {error}"
-                )
+                print(f"Failed to embed {document.filename}: {error}")
 
 
 if __name__ == "__main__":

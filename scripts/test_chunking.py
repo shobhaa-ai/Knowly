@@ -3,9 +3,8 @@ from pathlib import Path
 
 from langchain_core.documents import Document
 
-from src.knowly.chunking.config import ChunkingConfig
-from src.knowly.chunking.factory import ChunkerFactory
-
+from knowly.chunking.config import ChunkingConfig
+from knowly.chunking.factory import ChunkerFactory
 
 PROCESSED_DIR = Path("data/processed")
 
@@ -25,7 +24,6 @@ def main():
     )
 
     for file_path in files:
-
         data = json.loads(file_path.read_text(encoding="utf-8"))
 
         documents = [
@@ -39,7 +37,6 @@ def main():
         print(f"\nDocument: {file_path.name}")
 
         for strategy in ["fixed", "recursive", "semantic"]:
-
             chunker = ChunkerFactory.get_chunker(
                 strategy=strategy,
                 config=config,

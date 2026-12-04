@@ -1,24 +1,19 @@
-
 import asyncio
 import hashlib
 import json
 import shutil
-
 from pathlib import Path
 from uuid import uuid4
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.knowly.db.repositories.document import (
+from knowly.core.config import settings
+from knowly.db.repositories.document import (
     create_document,
     get_document_by_hash,
 )
-
-from src.knowly.ingestion.factory import LoaderFactory
-from src.knowly.ingestion.normalizer import normalize_documents
-
-
-from src.knowly.core.config import settings
+from knowly.ingestion.factory import LoaderFactory
+from knowly.ingestion.normalizer import normalize_documents
 
 RAW_DIR = settings.RAW_DOCUMENTS_DIRECTORY
 PROCESSED_DIR = settings.PROCESSED_DOCUMENTS_DIRECTORY
@@ -29,7 +24,6 @@ def calculate_file_hash(file_path: Path) -> str:
     sha256 = hashlib.sha256()
 
     with file_path.open("rb") as file:
-
         for block in iter(
             lambda: file.read(1024 * 1024),
             b"",
@@ -76,9 +70,7 @@ async def ingest_file(
     original_filename = original_filename or file_path.name
 
     # 4. Preserve the original file
-    raw_filename = (
-        f"{uuid4().hex}_{original_filename}"
-    )
+    raw_filename = f"{uuid4().hex}_{original_filename}"
 
     raw_path = RAW_DIR / raw_filename
 
@@ -88,7 +80,6 @@ async def ingest_file(
     processed_path = None
 
     try:
-
         await asyncio.to_thread(
             shutil.copy2,
             file_path,
@@ -109,9 +100,7 @@ async def ingest_file(
         documents = normalize_documents(documents)
 
         if not documents:
-            raise ValueError(
-                "No readable text found in the document."
-            )
+            raise ValueError("No readable text found in the document.")
 
         # 7. Create document record
         document = await create_document(
@@ -123,9 +112,7 @@ async def ingest_file(
         )
 
         # 8. Save processed representation
-        processed_path = (
-            PROCESSED_DIR / f"{document.id}.json"
-        )
+        processed_path = PROCESSED_DIR / f"{document.id}.json"
 
         processed_data = [
             {
@@ -162,7 +149,6 @@ async def ingest_file(
         }
 
     except Exception:
-
         await db.rollback()
 
         # Clean up files if ingestion fails

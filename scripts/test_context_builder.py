@@ -1,6 +1,6 @@
-from src.knowly.retrieval.config import RetrievalConfig
-from src.knowly.retrieval.service import retrieve_context
-from src.knowly.retrieval.context_builder import build_context
+from knowly.retrieval.config import RetrievalConfig
+from knowly.retrieval.context_builder import build_context
+from knowly.retrieval.service import retrieve_context
 
 
 def main():

@@ -1,8 +1,8 @@
 import json
 from pathlib import Path
 
-from src.knowly.generation.service import generate_answer
-from src.knowly.retrieval.config import RetrievalConfig
+from knowly.generation.service import generate_answer
+from knowly.retrieval.config import RetrievalConfig
 
 
 def load_test_cases():
@@ -37,10 +37,7 @@ def evaluate_generation():
         )
 
         answer = normalize(result.answer)
-        expected_terms = [
-            normalize(term)
-            for term in case["expected_terms"]
-        ]
+        expected_terms = [normalize(term) for term in case["expected_terms"]]
 
         print(f"\nTest {index}: {question}")
         print("Answer:", result.answer)

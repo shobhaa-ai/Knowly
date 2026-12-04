@@ -1,8 +1,8 @@
 import json
 from pathlib import Path
 
-from src.knowly.retrieval.config import RetrievalConfig
-from src.knowly.retrieval.service import retrieve_context
+from knowly.retrieval.config import RetrievalConfig
+from knowly.retrieval.service import retrieve_context
 
 
 def load_test_cases():
@@ -29,17 +29,11 @@ def evaluate_retrieval():
 
     for index, test_case in enumerate(test_cases, start=1):
         question = test_case["question"]
-        
 
         chunks = retrieve_context(
             query=question,
             config=config,
         )
-
-        retrieved_content = [
-            normalize(chunk.content)
-            for chunk in chunks
-        ]
 
         expected_document_id = test_case["expected_document_id"]
         expected_chunk_index = test_case["expected_chunk_index"]

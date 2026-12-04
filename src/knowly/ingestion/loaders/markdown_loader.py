@@ -1,21 +1,17 @@
-
 from pathlib import Path
 
 from langchain_core.documents import Document
 
-from src.knowly.ingestion.base import BaseDocumentLoader
+from knowly.ingestion.base import BaseDocumentLoader
 
 
 class MarkdownLoader(BaseDocumentLoader):
-
     def load(
         self,
         file_path: Path,
     ) -> list[Document]:
 
-        content = file_path.read_text(
-            encoding="utf-8"
-        )
+        content = file_path.read_text(encoding="utf-8")
 
         documents = []
 
@@ -40,11 +36,9 @@ class MarkdownLoader(BaseDocumentLoader):
                 )
 
         for line in content.splitlines():
-
             stripped = line.strip()
 
             if stripped.startswith("#"):
-
                 save_section()
 
                 current_heading = stripped.lstrip("#").strip()

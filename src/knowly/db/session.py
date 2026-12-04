@@ -1,14 +1,11 @@
 from sqlalchemy import event
-
-
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
     async_sessionmaker,
     create_async_engine,
 )
 
-from src.knowly.core.config import settings
-
+from knowly.core.config import settings
 
 # Create the asynchronous database engine
 engine = create_async_engine(
@@ -23,6 +20,7 @@ AsyncSessionLocal = async_sessionmaker(
     class_=AsyncSession,
     expire_on_commit=False,
 )
+
 
 @event.listens_for(engine.sync_engine, "connect")
 def enable_sqlite_foreign_keys(

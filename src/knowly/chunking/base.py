@@ -2,11 +2,10 @@ from abc import ABC, abstractmethod
 
 from langchain_core.documents import Document
 
-from src.knowly.chunking.config import ChunkingConfig
+from knowly.chunking.config import ChunkingConfig
 
 
 class BaseChunker(ABC):
-
     def __init__(self, config: ChunkingConfig):
         self.config = config
 

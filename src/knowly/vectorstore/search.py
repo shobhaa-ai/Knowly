@@ -1,7 +1,7 @@
-from src.knowly.embeddings.sentence_transformer import (
+from knowly.embeddings.sentence_transformer import (
     get_embedding_provider,
 )
-from src.knowly.vectorstore.client import (
+from knowly.vectorstore.client import (
     get_chunks_collection,
 )
 
@@ -46,11 +46,12 @@ def semantic_search(
     matches = []
 
     for index, content in enumerate(documents):
-
-        matches.append({
-            "content": content,
-            "metadata": metadatas[index],
-            "distance": distances[index],
-        })
+        matches.append(
+            {
+                "content": content,
+                "metadata": metadatas[index],
+                "distance": distances[index],
+            }
+        )
 
     return matches

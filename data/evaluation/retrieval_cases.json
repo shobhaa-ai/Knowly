@@ -1,3 +1,4 @@
+
 [
   {
     "question": "Describe the Fieldnote project and its use case.",
@@ -21,10 +22,70 @@
     "question": "What is the main implementation trap in Fieldnote?",
     "answerable": true,
     "expected_document_id": "1197660b-a0b3-4cbb-9451-1824fde4030f",
-    "expected_chunk_indices": [4]
+    "expected_chunk_indices": [4, 5]
   },
   {
     "question": "Which model is suggested for processing audio?",
+    "answerable": true,
+    "expected_document_id": "1197660b-a0b3-4cbb-9451-1824fde4030f",
+    "expected_chunk_indices": [4]
+  },
+  {
+    "question": "How many field technicians does the HVAC contractor have?",
+    "answerable": true,
+    "expected_document_id": "1197660b-a0b3-4cbb-9451-1824fde4030f",
+    "expected_chunk_indices": [3]
+  },
+  {
+    "question": "How many equipment manuals are included in the use case?",
+    "answerable": true,
+    "expected_document_id": "1197660b-a0b3-4cbb-9451-1824fde4030f",
+    "expected_chunk_indices": [3]
+  },
+  {
+    "question": "How many photos of failed parts are uploaded from job sites?",
+    "answerable": true,
+    "expected_document_id": "1197660b-a0b3-4cbb-9451-1824fde4030f",
+    "expected_chunk_indices": [3]
+  },
+  {
+    "question": "What types of data sources does Fieldnote need to ingest?",
+    "answerable": true,
+    "expected_document_id": "1197660b-a0b3-4cbb-9451-1824fde4030f",
+    "expected_chunk_indices": [3, 4]
+  },
+  {
+    "question": "How should each modality be indexed in the system?",
+    "answerable": true,
+    "expected_document_id": "1197660b-a0b3-4cbb-9451-1824fde4030f",
+    "expected_chunk_indices": [3, 4]
+  },
+  {
+    "question": "How are results combined during retrieval?",
+    "answerable": true,
+    "expected_document_id": "1197660b-a0b3-4cbb-9451-1824fde4030f",
+    "expected_chunk_indices": [3, 4]
+  },
+  {
+    "question": "What should be returned alongside an answer so a technician can verify the information?",
+    "answerable": true,
+    "expected_document_id": "1197660b-a0b3-4cbb-9451-1824fde4030f",
+    "expected_chunk_indices": [4]
+  },
+  {
+    "question": "Which vector databases are suggested for storing and retrieving the indexed data?",
+    "answerable": true,
+    "expected_document_id": "1197660b-a0b3-4cbb-9451-1824fde4030f",
+    "expected_chunk_indices": [4]
+  },
+  {
+    "question": "Which image encoders are suggested in the technology stack?",
+    "answerable": true,
+    "expected_document_id": "1197660b-a0b3-4cbb-9451-1824fde4030f",
+    "expected_chunk_indices": [4]
+  },
+  {
+    "question": "What is the target p95 latency at k=20?",
     "answerable": true,
     "expected_document_id": "1197660b-a0b3-4cbb-9451-1824fde4030f",
     "expected_chunk_indices": [4]
@@ -37,6 +98,24 @@
   },
   {
     "question": "Does Fieldnote use AWS S3?",
+    "answerable": false,
+    "expected_document_id": "1197660b-a0b3-4cbb-9451-1824fde4030f",
+    "expected_chunk_indices": []
+  },
+  {
+    "question": "What is the exact model number of HVAC unit 7?",
+    "answerable": false,
+    "expected_document_id": "1197660b-a0b3-4cbb-9451-1824fde4030f",
+    "expected_chunk_indices": []
+  },
+  {
+    "question": "Which specific vision-capable model is used for final answer generation?",
+    "answerable": false,
+    "expected_document_id": "1197660b-a0b3-4cbb-9451-1824fde4030f",
+    "expected_chunk_indices": []
+  },
+  {
+    "question": "What was the exact duration of the manufacturer's support call recording?",
     "answerable": false,
     "expected_document_id": "1197660b-a0b3-4cbb-9451-1824fde4030f",
     "expected_chunk_indices": []

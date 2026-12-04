@@ -1,26 +1,23 @@
-
 import uuid
-
 from datetime import datetime
 
 from sqlalchemy import (
-    String,
-    Integer,
-    Text,
     DateTime,
     ForeignKey,
-    UniqueConstraint,
     Index,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
     func,
 )
-
 from sqlalchemy.orm import (
     Mapped,
     mapped_column,
     relationship,
 )
 
-from src.knowly.db.base import Base
+from knowly.db.base import Base
 
 
 def generate_uuid() -> str:
@@ -28,7 +25,6 @@ def generate_uuid() -> str:
 
 
 class Document(Base):
-
     __tablename__ = "documents"
 
     id: Mapped[str] = mapped_column(
@@ -76,7 +72,7 @@ class Document(Base):
         onupdate=func.now(),
     )
 
-    chunks: Mapped[list["DocumentChunk"]] = relationship(
+    chunks: Mapped[list[DocumentChunk]] = relationship(
         back_populates="document",
         cascade="all, delete-orphan",
         passive_deletes=True,
@@ -84,7 +80,6 @@ class Document(Base):
 
 
 class DocumentChunk(Base):
-
     __tablename__ = "document_chunks"
 
     id: Mapped[str] = mapped_column(
@@ -140,7 +135,7 @@ class DocumentChunk(Base):
         server_default=func.now(),
     )
 
-    document: Mapped["Document"] = relationship(
+    document: Mapped[Document] = relationship(
         back_populates="chunks",
     )
 

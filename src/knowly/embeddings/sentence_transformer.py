@@ -1,15 +1,16 @@
+from functools import lru_cache
+
 from sentence_transformers import SentenceTransformer
 
-from src.knowly.embeddings.base import BaseEmbeddingProvider
-from functools import lru_cache
+from knowly.embeddings.base import BaseEmbeddingProvider
 
 
 @lru_cache(maxsize=1)
 def get_embedding_provider():
     return SentenceTransformerProvider()
 
-class SentenceTransformerProvider(BaseEmbeddingProvider):
 
+class SentenceTransformerProvider(BaseEmbeddingProvider):
     _model = None
 
     def __init__(
@@ -17,9 +18,7 @@ class SentenceTransformerProvider(BaseEmbeddingProvider):
         model_name: str = "sentence-transformers/all-MiniLM-L6-v2",
     ):
         if SentenceTransformerProvider._model is None:
-            SentenceTransformerProvider._model = (
-                SentenceTransformer(model_name)
-            )
+            SentenceTransformerProvider._model = SentenceTransformer(model_name)
 
         self.model = SentenceTransformerProvider._model
 

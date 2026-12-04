@@ -6,36 +6,28 @@ from fastapi import (
     Depends,
     File,
     HTTPException,
+    Query,
     UploadFile,
 )
-
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.knowly.api.schemas.document import (
+from knowly.api.schemas.document import (
+    DocumentDeleteResponse,
+    DocumentListResponse,
+    DocumentResponse,
     DocumentUploadResponse,
 )
-from src.knowly.db.session import get_db
-from src.knowly.ingestion.service import ingest_file
-from fastapi import Query
-
-from src.knowly.api.schemas.document import (
-    DocumentResponse,
-    DocumentListResponse,
-)
-from src.knowly.db.repositories.document import (
+from knowly.chunking.service import chunk_document
+from knowly.core.config import settings
+from knowly.db.models import Document
+from knowly.db.repositories.document import (
     get_document,
     list_documents,
 )
-
-from src.knowly.api.schemas.document import (
-    DocumentDeleteResponse,
-)
-from src.knowly.documents.service import remove_document
-from src.knowly.embeddings.service import embed_document
-from src.knowly.chunking.service import chunk_document
-from src.knowly.db.models import Document
-from src.knowly.core.config import settings
-
+from knowly.db.session import get_db
+from knowly.documents.service import remove_document
+from knowly.embeddings.service import embed_document
+from knowly.ingestion.service import ingest_file
 
 router = APIRouter(
     prefix="/documents",
@@ -119,11 +111,7 @@ async def upload_document(
         document = await db.get(Document, document_id)
 
         if document and document.status != "embedded":
-            await chunk_document(
-                document_id=document_id,
-                db=db,
-                strategy="recursive",
-            )
+            await chunk_document(document_id=document_id, db=db, strategy="recursive")
 
             await embed_document(
                 document_id=document_id,
@@ -132,11 +120,7 @@ async def upload_document(
 
             document = await db.get(Document, document_id)
 
-        final_status = (
-            document.status
-            if document
-            else result["status"]
-        )
+        final_status = document.status if document else result["status"]
 
         return DocumentUploadResponse(
             status=final_status,
@@ -205,6 +189,7 @@ async def get_document_by_id(
         )
 
     return document
+
 
 @router.delete(
     "/{document_id}",

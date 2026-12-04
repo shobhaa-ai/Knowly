@@ -1,6 +1,6 @@
-from src.knowly.vectorstore.search import semantic_search
-from src.knowly.retrieval.service import retrieve_context
-from src.knowly.retrieval.config import RetrievalConfig
+from knowly.retrieval.config import RetrievalConfig
+from knowly.retrieval.service import retrieve_context
+from knowly.vectorstore.search import semantic_search
 
 
 def main():

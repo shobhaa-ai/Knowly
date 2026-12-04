@@ -1,15 +1,14 @@
+import asyncio
 import json
 from pathlib import Path
 
 from langchain_core.documents import Document
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.knowly.chunking.config import ChunkingConfig
-from src.knowly.chunking.factory import ChunkerFactory
-from src.knowly.db.models import Document as DocumentModel
-from src.knowly.db.repositories.chunk import replace_document_chunks
-import asyncio
-
+from knowly.chunking.config import ChunkingConfig
+from knowly.chunking.factory import ChunkerFactory
+from knowly.db.models import Document as DocumentModel
+from knowly.db.repositories.chunk import replace_document_chunks
 
 PROCESSED_DIR = Path("data/processed")
 
@@ -24,22 +23,16 @@ async def chunk_document(
     document = await db.get(DocumentModel, document_id)
 
     if not document:
-        raise ValueError(
-            f"Document not found: {document_id}"
-        )
+        raise ValueError(f"Document not found: {document_id}")
 
     processed_path = PROCESSED_DIR / f"{document_id}.json"
 
     if not processed_path.is_file():
-        raise FileNotFoundError(
-            f"Processed file not found: {processed_path}"
-        )
+        raise FileNotFoundError(f"Processed file not found: {processed_path}")
 
     try:
         # Load previously extracted document sections
-        data = json.loads(
-            processed_path.read_text(encoding="utf-8")
-        )
+        data = json.loads(processed_path.read_text(encoding="utf-8"))
 
         documents = [
             Document(

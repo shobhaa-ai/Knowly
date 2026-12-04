@@ -1,9 +1,7 @@
-
 import pytest
-
 from httpx import ASGITransport, AsyncClient
 
-from src.knowly.main import app
+from knowly.main import app
 
 
 @pytest.mark.asyncio
@@ -15,10 +13,7 @@ async def test_health_check():
         transport=transport,
         base_url="http://test",
     ) as client:
-
-        response = await client.get(
-            "/api/v1/health/"
-        )
+        response = await client.get("/api/v1/health/")
 
     assert response.status_code == 200
 

@@ -1,16 +1,13 @@
-
 from pathlib import Path
 
-from src.knowly.ingestion.base import BaseDocumentLoader
-
-from src.knowly.ingestion.loaders.pdf_loader import PDFLoader
-from src.knowly.ingestion.loaders.markdown_loader import MarkdownLoader
-from src.knowly.ingestion.loaders.text_loader import TextLoader
-from src.knowly.ingestion.loaders.html_loader import HTMLLoader
+from knowly.ingestion.base import BaseDocumentLoader
+from knowly.ingestion.loaders.html_loader import HTMLLoader
+from knowly.ingestion.loaders.markdown_loader import MarkdownLoader
+from knowly.ingestion.loaders.pdf_loader import PDFLoader
+from knowly.ingestion.loaders.text_loader import TextLoader
 
 
 class LoaderFactory:
-
     _loaders = {
         ".pdf": PDFLoader,
         ".md": MarkdownLoader,
@@ -30,8 +27,6 @@ class LoaderFactory:
         loader_class = cls._loaders.get(extension)
 
         if loader_class is None:
-            raise ValueError(
-                f"Unsupported file format: {extension}"
-            )
+            raise ValueError(f"Unsupported file format: {extension}")
 
         return loader_class()

@@ -1,4 +1,3 @@
-
 import re
 
 from langchain_core.documents import Document
@@ -37,10 +36,7 @@ def normalize_documents(
     normalized_documents = []
 
     for document in documents:
-
-        normalized_content = normalize_text(
-            document.page_content
-        )
+        normalized_content = normalize_text(document.page_content)
 
         if not normalized_content:
             continue

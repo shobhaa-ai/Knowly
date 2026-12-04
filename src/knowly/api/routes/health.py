@@ -1,4 +1,3 @@
-
 import logging
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -6,8 +5,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.knowly.db.session import get_db
-
+from knowly.db.session import get_db
 
 logger = logging.getLogger(__name__)
 

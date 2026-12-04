@@ -1,7 +1,7 @@
-
 from sqlalchemy import select
-from src.knowly.db.models import DocumentChunk
-from src.knowly.db.session import AsyncSessionLocal
+
+from knowly.db.models import DocumentChunk
+from knowly.db.session import AsyncSessionLocal
 
 DOCUMENT_ID = "1197660b-a0b3-4cbb-9451-1824fde4030f"
 
@@ -25,4 +25,5 @@ async def inspect_fieldnote_chunks():
 
 if __name__ == "__main__":
     import asyncio
+
     asyncio.run(inspect_fieldnote_chunks())
